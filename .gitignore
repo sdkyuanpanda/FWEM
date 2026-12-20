@@ -65,10 +65,10 @@ Thumbs.db
 *.swo
 
 # Data, checkpoints, and outputs
-data/
-checkpoints/
-outputs/
-logs/
+/data/
+/checkpoints/
+/outputs/
+/logs/
 *.pt
 *.pth
 *.bin

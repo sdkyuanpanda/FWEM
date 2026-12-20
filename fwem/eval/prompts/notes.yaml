@@ -1,0 +1,40 @@
+write: |-
+  You read a long text in parts, one part at a time. You see each part one time only. Later you get questions about the text, and then you have only your notes and the end of the text.
+
+  Your notes so far:
+  <notes>
+  {notes}
+  </notes>
+
+  The next part of the text:
+  <part>
+  {part}
+  </part>
+
+  Write your new notes. The new notes replace the old notes. So keep each fact of the old notes that a question can ask about, and add the facts of this part that a question can ask about: names, numbers, places, objects, events, and their order. Write the notes only, in at most {words} words.
+ask: |-
+  You read a long text in parts, one part at a time. You see each part one time only. Then you must answer this question, and then you have only your notes and the end of the text.
+
+  The question:
+  <question>
+  {question}
+  </question>
+
+  Your notes so far:
+  <notes>
+  {notes}
+  </notes>
+
+  The next part of the text:
+  <part>
+  {part}
+  </part>
+
+  Write your new notes. The new notes replace the old notes. So keep each fact of the old notes that can help to answer the question, and add the facts of this part that can help to answer it. Write the notes only, in at most {words} words.
+empty: No notes yet.
+context: |-
+  Notes on the start of the text:
+  {notes}
+
+  The end of the text:
+  {recent}

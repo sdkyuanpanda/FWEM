@@ -1,0 +1,205 @@
+babilong:
+  system: You are a helpful assistant.
+  user: "{instruction}\n\n{examples}\n\n{post_prompt}\n\n<context>\n{context}\n</context>\n\nQuestion: {question}"
+  tasks:
+    qa1:
+      instruction: >-
+        I will give you context with the facts about positions of different persons hidden in
+        some random text and a question. You need to answer the question based only on the
+        information from the facts. If a person was in different locations, use the latest
+        location to answer the question.
+      examples: |-
+        <example>
+        Charlie went to the hallway. Judith come back to the kitchen. Charlie travelled to balcony. Where is Charlie?
+        Answer: The most recent location of Charlie is balcony.
+        </example>
+
+        <example>
+        Alan moved to the garage. Charlie went to the beach. Alan went to the shop. Rouse travelled to balcony. Where is Alan?
+        Answer: The most recent location of Alan is shop.
+        </example>
+      post_prompt: >-
+        Always return your answer in the following format: The most recent location of
+        ’person’ is ’location’. Do not write anything else after that.
+    qa2:
+      instruction: |-
+        I give you context with the facts about locations and actions of different persons hidden in some random text and a question.You need to answer the question based only on the information from the facts.
+        If a person got an item in the first location and travelled to the second location the item is also in the second location. If a person dropped an item in the first location and moved to the second location the item remains in the first location.
+      examples: |-
+        <example>
+        Charlie went to the kitchen. Charlie got a bottle. Charlie moved to the balcony. Where is the bottle?
+        Answer: The bottle is in the balcony.
+        </example>
+        <example>
+        Alan moved to the garage. Alan got a screw driver. Alan moved to the kitchen. Where is the screw driver?
+        Answer: The screw driver is in the kitchen.
+        </example>
+      post_prompt: >-
+        Always return your answer in the following format: The ’item’ is in ’location’. Do not
+        write anything else after that.
+    qa3:
+      instruction: |-
+        I give you context with the facts about locations and actions of different persons hidden in some random text and a question. You need to answer the question based only on the information from the facts.
+        If a person got an item in the first location and travelled to the second location the item is also in the second location. If a person dropped an item in the first location and moved to the second location the item remains in the first location.
+      examples: |-
+        <example>
+        John journeyed to the bedroom. Mary grabbed the apple. Mary went back to the bathroom. Daniel journeyed to the bedroom. Daniel moved to the garden. Mary travelled to the kitchen. Where was the apple before the kitchen?
+        Answer: Before the kitchen the apple was in the bathroom.
+        </example>
+        <example>
+        John went back to the bedroom. John went back to the garden. John went back to the kitchen. Sandra took the football. Sandra travelled to the garden. Sandra journeyed to the bedroom. Where was the football before the bedroom?
+        Answer: Before the bedroom the football was in the garden.
+        </example>
+      post_prompt: >-
+        Always return your answer in the following format: Before the $location_1$ the $item$
+        was in the $location_2$. Do not write anything else after that.
+    qa4:
+      instruction: >-
+        I will give you context with the facts about different people, their location and
+        actions, hidden in some random text and a question. You need to answer the question
+        based only on the information from the facts.
+      examples: |-
+        <example>
+        The hallway is south of the kitchen. The bedroom is north of the kitchen. What is the kitchen south of?
+        Answer: bedroom
+        </example>
+        <example>
+        The garden is west of the bedroom. The bedroom is west of the kitchen. What is west of the bedroom?
+        Answer: garden
+        </example>
+      post_prompt: >-
+        Your answer should contain only one word - location. Do not write anything else after
+        that.
+    qa5:
+      instruction: >-
+        I will give you context with the facts about locations and their relations hidden in
+        some random text and a question. You need to answer the question based only on the
+        information from the facts.
+      examples: |-
+        <example>
+        Mary picked up the apple there. Mary gave the apple to Fred. Mary moved to the bedroom. Bill took the milk there. Who did Mary give the apple to?
+        Answer: Fred
+        </example>
+        <example>
+        Jeff took the football there. Jeff passed the football to Fred. Jeff got the milk there. Bill travelled to the bedroom. Who gave the football?
+        Answer: Jeff
+        </example>
+        <example>
+        Fred picked up the apple there. Fred handed the apple to Bill. Bill journeyed to the bedroom. Jeff went back to the garden. What did Fred give to Bill?
+        Answer: apple
+        </example>
+      post_prompt: >-
+        Your answer should contain only one word. Do not write anything else after that. Do not
+        explain your answer.
+
+# NVIDIA/RULER (Apache-2.0): scripts/data/synthetic/constants.py (the template of niah) and
+# scripts/data/synthetic/niah.py (the needle, the noise, and the singular form of the template
+# when the answer is one value). The answer prefix of RULER is not here: the chat template
+# opens the answer. {kind} is "number", "numbers", "uuid", or "uuids". The word lists give the
+# keys of type `words` (adjective-noun). RULER takes them from the package wonderwords.
+ruler:
+  system: You are a helpful assistant.
+  user: "{intro}\n{context}\n{question}"
+  intro_one: >-
+    A special magic {kind} is hidden within the following text. Make sure to memorize it. I
+    will quiz you about the {kind} afterwards.
+  intro_many: >-
+    Some special magic {kind} are hidden within the following text. Make sure to memorize it.
+    I will quiz you about the {kind} afterwards.
+  question_one: What is the special magic {kind} for {query} mentioned in the provided text?
+  question_many: What are all the special magic {kind} for {query} mentioned in the provided text?
+  needle: "One of the special magic {kind} for {key} is: {value}."
+  noise: The grass is green. The sky is blue. The sun is yellow. Here we go. There and back again.
+  # Two or more keys in a query: "a, b, and c".
+  query: "{rest}, and {last}"
+  adjectives: >-
+    able absent active actual afraid agile alert alive ample ancient angry annual anxious
+    aquatic arctic aware awful basic bitter blank bleak blind blissful blunt bold brave brief
+    bright brisk broad broken bumpy busy calm candid careful casual cheap cheerful chilly civic
+    civil clean clear clever close cloudy coastal cold comic common cosmic crisp cruel curious
+    cute damp daring dark dear decent deep dense distant divine dizzy double dry dull dusty
+    eager early earnest easy elegant empty endless equal exact faint fair faithful false famous
+    fancy fast fatal fierce final fine firm flat fluffy fond formal fragile frank free fresh
+    friendly frozen full funny gentle giant gifted glad global golden good graceful grand
+    grateful great green grim gross happy hardy harsh hasty heavy helpful hidden hollow honest
+    hopeful huge humble hungry icy ideal idle immense jolly joyful keen kind large late lazy
+    legal light little lively local lonely long loose loud loyal lucky lunar magic major
+    mellow merry mild minor misty modern modest moral muddy narrow nasty native neat nervous
+    noble noisy normal odd old open orange pale patient plain polite poor precise pretty proud
+    purple quick quiet rapid rare ready real rich rigid ripe rough round royal rural rusty
+    sacred sad safe salty sandy scarce secret serene shallow sharp shiny short shy silent silky
+    silver simple sleepy slim slow small smart smooth snowy soft solar solid sour spare spicy
+    steady steep sticky stiff stormy strange strict strong sturdy subtle sudden sunny super
+    sweet swift tall tame tender thick thin tidy tiny tired tough tranquil tropical true upbeat
+    urban vague valid vast vivid warm wary weak wealthy weary wet white whole wide wild wise
+    witty wooden worthy young zealous
+  nouns: >-
+    acorn actor album anchor angle ankle apple apron arch arena army arrow artist atlas attic
+    author avenue badge bakery balloon banana band banjo barn barrel basket beach beacon bean
+    bear beard bell bench berry bicycle bird blanket boat bonnet book boot bottle boulder bowl
+    branch bread brick bridge brook broom bucket budget bullet butter button cabin cable cactus
+    cake camel camera camp candle canoe canyon captain carpet carrot castle cattle cave cellar
+    chair chalk channel chapel cheese cherry chest chimney circle citizen city cliff clock
+    cloud coast coat coffee coin comet compass cookie copper corner cottage cotton court cousin
+    crane crater crayon creek crown crystal cup curtain cushion dancer desert desk diamond
+    doctor dolphin donkey door dragon drawer dream drum eagle earth engine falcon farm feather
+    fence ferry field finger flag flame flower flute forest fork fountain fox frame garden
+    garlic gate ghost giraffe glacier glass glove goat grape guitar hammer harbor hat hawk
+    helmet hill honey horizon horse hotel island ivory jacket jaguar jar jewel journal jungle
+    kettle key kingdom kitchen kite ladder lake lamp lantern lawyer leaf lemon letter library
+    lighthouse lily lion lizard lobster locket magnet mango map marble market meadow medal
+    melon mirror monkey moon mountain mouse museum needle nest oak ocean office olive onion
+    orchard otter owl oyster paddle palace panda paper parrot pasture peach pearl pebble pencil
+    pepper piano pigeon pillow pilot pine planet plate pocket poem pond potato prairie puzzle
+    quilt rabbit radio rainbow raven ribbon river robot rocket rose saddle sailor salmon sandal
+    saucer scarf school scissors shadow shell shelter ship shovel signal silk singer sister
+    skate sled slipper snake soldier spider spoon stable statue stone storm stream street sugar
+    summit sunset swan sword table teacher temple tent thunder ticket tiger timber tomato tower
+    tractor train treasure tunnel turtle umbrella valley vase village violin voyage wagon
+    wallet walnut whale wheel whistle window winter wizard wolf yacht zebra
+
+# xiaowu0162/LongMemEval (MIT): src/generation/run_generation.py, the full history in order
+# (orig-session), in the JSON format, read with no chain of thought (--cot false, the reading
+# method "direct"), and src/evaluation/evaluate_qa.py, the prompts of the judge
+# (get_anscheck_prompt). The repo recommends Chain-of-Note. In the paper (Figure 3b, the
+# full history of LongMemEval_S) Chain-of-Note helps GPT-4o (0.606 to 0.640) and lowers the
+# four small models (Llama 3.1 8B: 0.454 to 0.420).
+longmemeval:
+  system: You are a helpful assistant.
+  user: "I will give you several history chats between you and a user. Please answer the question based on the relevant chat history.\n\n\nHistory Chats:\n\n{context}\n\nCurrent Date: {date}\nQuestion: {question}\nAnswer:"
+  session: "\n### Session {index}:\nSession Date: {date}\nSession Content:\n{content}\n"
+  judge:
+    # single-session-user, single-session-assistant, and multi-session.
+    basic: "I will give you a question, a correct answer, and a response from a model. Please answer yes if the response contains the correct answer. Otherwise, answer no. If the response is equivalent to the correct answer or contains all the intermediate steps to get the correct answer, you should also answer yes. If the response only contains a subset of the information required by the answer, answer no. \n\nQuestion: {question}\n\nCorrect Answer: {answer}\n\nModel Response: {response}\n\nIs the model response correct? Answer yes or no only."
+    temporal-reasoning: "I will give you a question, a correct answer, and a response from a model. Please answer yes if the response contains the correct answer. Otherwise, answer no. If the response is equivalent to the correct answer or contains all the intermediate steps to get the correct answer, you should also answer yes. If the response only contains a subset of the information required by the answer, answer no. In addition, do not penalize off-by-one errors for the number of days. If the question asks for the number of days/weeks/months, etc., and the model makes off-by-one errors (e.g., predicting 19 days when the answer is 18), the model's response is still correct. \n\nQuestion: {question}\n\nCorrect Answer: {answer}\n\nModel Response: {response}\n\nIs the model response correct? Answer yes or no only."
+    knowledge-update: "I will give you a question, a correct answer, and a response from a model. Please answer yes if the response contains the correct answer. Otherwise, answer no. If the response contains some previous information along with an updated answer, the response should be considered as correct as long as the updated answer is the required answer.\n\nQuestion: {question}\n\nCorrect Answer: {answer}\n\nModel Response: {response}\n\nIs the model response correct? Answer yes or no only."
+    single-session-preference: "I will give you a question, a rubric for desired personalized response, and a response from a model. Please answer yes if the response satisfies the desired response. Otherwise, answer no. The model does not need to reflect all the points in the rubric. The response is correct as long as it recalls and utilizes the user's personal information correctly.\n\nQuestion: {question}\n\nRubric: {answer}\n\nModel Response: {response}\n\nIs the model response correct? Answer yes or no only."
+    # A question whose id ends with _abs.
+    abstention: "I will give you an unanswerable question, an explanation, and a response from a model. Please answer yes if the model correctly identifies the question as unanswerable. The model could say that the information is incomplete, or some other information is given but the asked information is not.\n\nQuestion: {question}\n\nExplanation: {answer}\n\nModel Response: {response}\n\nDoes the model correctly identify the question as unanswerable? Answer yes or no only."
+
+# adamzweiger/compaction (MIT): evaluation/utils.py (get_default_system_prompt, format_context,
+# format_question), evaluation/qa_evaluator.py (the suffix of a QASPER question), and
+# evaluation/datasets.py (the text of a LongHealth group and of a QASPER paper). As in the
+# source, the document and the question are two user turns. With no document, the first turn
+# is empty: the no_context method of the source.
+compaction:
+  system: You are a helpful assistant. Answer a question based on the provided context.
+  choice: "{question}\n\n{options}\n\n{instruction}"
+  option: "{letter}. {text}"
+  letters: "{rest}, or {last}"
+  # The instruction of a choice, by thinking mode. thinking: that of Qwen3-4B, whose thought
+  # is in the think block. direct: that of Qwen3-4B-Instruct-2507, which has no think block.
+  instruction:
+    thinking: "Please think very briefly and then respond with **only** the letter ({letters}) of the correct option. If you are not sure, still make a guess."
+    direct: "Please think step by step very briefly and then, on a new line, respond with the letter ({letters}) of the correct option. If you are not sure, still make a guess."
+  qasper: "{question}\n\nAnswer as briefly as possible. Give only the answer, no explanation."
+  note: "<{id}>\n{text}\n</{id}>"
+  patient: "ID {id}, Name: {name}, Birthday: {birthday}, Diagnosis: {diagnosis}"
+  patient_question: "Please answer the question below about the following patient: {patient}\n\n{question}"
+  section: "## {name}"
+
+# THUDM/LongBench (MIT): LongBench/config/dataset2prompt.json, key narrativeqa. "asconcisely" is
+# in the source.
+narrativeqa:
+  system: You are a helpful assistant.
+  user: "You are given a story, which can be either a novel or a movie script, and a question. Answer the question asconcisely as you can, using a single phrase if possible. Do not provide any explanation.\n\nStory: {context}\n\nNow, answer the question based on the story asconcisely as you can, using a single phrase if possible. Do not provide any explanation.\n\nQuestion: {question}\n\nAnswer:"
