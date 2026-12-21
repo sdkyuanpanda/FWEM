@@ -65,7 +65,7 @@ def test_export_and_reload_safetensors_exact(tmp_path: Path, lora: int):
     assert (export_dir / SAFETENSORS_FILE).is_file()
     assert (export_dir / CONFIG_FILE).is_file()
     card = (export_dir / "README.md").read_text()
-    assert "license: mit" in card
+    assert "license: apache-2.0" in card
     assert "sdkyuan/FWEM-Qwen3.5-4B-v1" in card
 
     # Auxiliary heads and optimizer states are excluded.

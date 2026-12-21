@@ -118,10 +118,10 @@ def load_weights(
 
 
 def model_card(mcfg: ModelConfig, repo_id: str, params: int) -> str:
-    """Returns a Hugging Face model card with MIT license metadata."""
+    """Returns a Hugging Face model card with Apache 2.0 license metadata."""
     params_m = params / 1e6
     return f"""---
-license: mit
+license: apache-2.0
 base_model: {mcfg.lm}
 tags:
   - fast-weight-memory
@@ -137,8 +137,8 @@ Pretrained **Fast Weight External Memory (FWEM)** weights for `{mcfg.lm}`
 ({params_m:.1f}M parameters).
 
 - **Paper:** https://arxiv.org/abs/2612.27029
-- **Code:** https://github.com/sdkyuanpanda/FWEM (AGPL-3.0)
-- **Weights License:** MIT
+- **Code:** https://github.com/sdkyuanpanda/FWEM
+- **License:** Apache 2.0
 
 ## Usage
 

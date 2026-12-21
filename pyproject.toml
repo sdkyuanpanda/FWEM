@@ -7,7 +7,7 @@ name = "fwem"
 version = "0.1.0"
 description = "Fast Weight External Memory: gradient-free external neural memory for language models."
 readme = "README.md"
-license = { text = "AGPL-3.0-only" }
+license = { text = "Apache-2.0" }
 authors = [
     { name = "Samuel Yuan" },
     { name = "Hongning Wang" },

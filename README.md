@@ -6,8 +6,7 @@ MIT
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.27029-b31b1b.svg)](https://arxiv.org/abs/2612.27029)
 [![Hugging Face Weights](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-FWEM--Qwen3.5--4B--v1-yellow.svg)](https://huggingface.co/sdkyuan/FWEM-Qwen3.5-4B-v1)
-[![Code License: AGPL v3](https://img.shields.io/badge/Code%20License-AGPL%20v3-blue.svg)](LICENSE)
-[![Weights License: MIT](https://img.shields.io/badge/Weights%20License-MIT-green.svg)](#license)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 ![FWEM Architecture](assets/architecture.svg)
 
@@ -27,7 +26,7 @@ pip install -e .
 
 ## Quickstart
 
-Pretrained weights (`model.safetensors` + `config.json`) are hosted at [`sdkyuan/FWEM-Qwen3.5-4B-v1`](https://huggingface.co/sdkyuan/FWEM-Qwen3.5-4B-v1) under the MIT License.
+Pretrained weights (`model.safetensors` + `config.json`) are hosted at [`sdkyuan/FWEM-Qwen3.5-4B-v1`](https://huggingface.co/sdkyuan/FWEM-Qwen3.5-4B-v1) under the Apache 2.0 License.
 
 ```bash
 python examples/quickstart.py
@@ -74,5 +73,4 @@ FWEM_EVAL_PLAN=baselines python -m fwem.eval.report
 
 Copyright (C) 2026 Samuel Yuan, Hongning Wang, and Kaku Benti.
 
-- **Codebase:** [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)
-- **Model Weights:** MIT License
+Code and model weights are released under the [Apache License 2.0](LICENSE).
